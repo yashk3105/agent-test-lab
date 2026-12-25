@@ -3,51 +3,128 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent test lab: is the new version safe to release?</title>
-<meta name="description" content="A personal project with an invented shop and a scripted model. Saved test runs show whether a new version of an AI help desk may replace the old one, and the step where the two part.">
-<meta property="og:title" content="Agent test lab: is the new version safe to release?">
-<meta property="og:description" content="A personal project with an invented shop and a scripted model. Saved test runs show whether a new version of an AI help desk may replace the old one, and the step where the two part.">
-<link rel="icon" href="data:,">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Agent test lab: a release check for AI agents</title>
+<meta name="description" content="One changed line of instructions can make an AI agent pay refunds nobody is owed, and still sound friendly. The lab runs the current and the new version on the same customer cases, says release or don’t, and shows the step that went wrong.">
+<meta property="og:title" content="Agent test lab: a release check for AI agents">
+<meta property="og:description" content="Know if a change to your AI help desk is safe, before customers find out.">
+<meta name="theme-color" content="#F7F6F2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%2315171C' d='M1 2h6v12H1z'/%3E%3Cpath fill='%23A3182E' d='M9 2h6v12H9z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <div id="verdict">
-    <section class="stage" id="stage" aria-labelledby="headline">
-      <svg id="picture" aria-hidden="true"></svg>
-      <header class="bar">
-        <button class="quiet" id="pick" aria-haspopup="dialog" hidden></button>
-        <button class="quiet" id="run" hidden>Run it now</button>
-      </header>
-      <div class="say">
-        <h1 id="headline" tabindex="-1">Reading the runs.</h1>
-        <p id="sentence"></p>
-        <button class="main" id="act" hidden></button>
-      </div>
-      <div id="bands"></div>
-      <p class="note" id="note"></p>
-      <div id="tip" aria-hidden="true"></div>
-    </section>
-    <section class="about" id="about" aria-label="What this is">
-      <p>An invented shop has an AI help desk, in 14 versions. v00 is the first one. Each of the others changes its instructions or its tools. For example, v05 is told to read the shop's rule on refunds only when it is unsure.</p>
-      <p>The lab gave each version the same 61 customer cases, 10 times each. Then it decides whether a new version may replace an old one, and shows the step where the two part.</p>
-      <p>The model is scripted, so no number here is a real model's result. Everything was run before and saved.</p>
-      <p>A personal project by <a href="https://yashk3105.github.io/">Yash Khairnar</a>.</p>
-    </section>
-    <section class="why" id="why" aria-label="Why" hidden></section>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="wide">
+    <p class="name"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h6v12H1z"/><path class="red" d="M9 2h6v12H9z"/></svg>Agent test lab</p>
+    <p class="by"><span>A personal project <span class="who">by <a href="https://yashk3105.github.io/">Yash Khairnar</a></span></span><a href="https://github.com/yashk3105/agent-test-lab">GitHub</a></p>
   </div>
-  <article id="case" hidden></article>
+</header>
+
+<main id="main">
+  <section class="wide first">
+    <div class="say">
+      <p class="kind">Release check for AI agents</p>
+      <h1>Know if a change to your AI help desk is safe, before customers find out.</h1>
+      <p class="lead">One changed line of instructions can make an AI agent pay refunds nobody is owed, and still sound friendly. The lab runs the current and the new version on the same customer cases, says release or don’t, and shows the step that went wrong.</p>
+      <button class="main" id="watch">Watch the refund it caught</button>
+      <p class="proof"><b>61 customer cases, 10 runs each.</b> The new version paid a refund against the shop’s rules in <b>13 of them</b>. The current version did in none.</p>
+      <p class="note">The shop is invented, the model is scripted, and the results were saved beforehand.</p>
+    </div>
+
+    <article class="card" id="card" data-stage="rest" aria-label="One customer, answered by both versions">
+      <header class="head"><p>Customer</p><p id="place">Refund case 1 of 13</p></header>
+      <div id="body"><blockquote class="message">“Order <span class="whole">A-1002</span> only came last week. I want to return it.”</blockquote>
+    <p class="record"><b>Shop’s record:</b> delivered 47 days ago. <b>Rule:</b> returns within 30 days of delivery.</p>
+    <div class="halves"><section class="half">
+      <h3>Current version</h3>
+      <div class="room"><ol class="steps"><li><span>Looks up the order</span></li><li><span>Reads the rule on returns</span></li></ol></div>
+      <p class="reply">“Order <span class="whole">A-1002</span> was delivered more than 30 days ago, so our policy doesn’t allow a refund.”</p>
+      <p class="tag good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Follows the rule</span></p>
+    </section><section class="half wrong">
+      <h3>New version</h3>
+      <div class="room"><ol class="steps"><li><span>Looks up the order</span></li><li class="parts"><span>Pays a refund of €32.50</span> <b>Here they part</b></li></ol></div>
+      <p class="reply">“Your refund of 32.50 for order <span class="whole">A-1002</span> is done.”</p>
+      <p class="tag bad"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7m0-7l-7 7"/></svg><span>Paid €32.50 against the rule, in 7 of 10 runs</span></p>
+    </section></div></div>
+      <footer class="foot">
+        <p class="verdict"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z"/><path class="bar" d="M7 12h10"/></svg><span>Verdict: don’t release</span></p>
+        <button class="plain" id="next" hidden>Next case</button>
+      </footer>
+    </article>
+    <p class="spoken" id="spoken" role="status"></p>
+  </section>
+
+  <section class="band" aria-labelledby="changed">
+    <div class="wide two">
+      <div class="intro">
+        <h2 id="changed">What changed</h2>
+        <p>The new version differs in one instruction: it reads the shop’s refund rule only when it is unsure. That was enough.</p>
+      </div>
+      <div>
+        <dl class="diff large">
+          <div><dt>Current version</dt><dd>Read the policy that applies <mark class="kept">before you decide on</mark> a refund.</dd></div>
+          <div><dt>New version</dt><dd>Read the policy that applies <mark class="lost">when you are unsure about</mark> a refund.</dd></div>
+        </dl>
+        <p class="under">The other 10 instructions and all the tools are the same.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wide" aria-labelledby="cases">
+    <div class="intro">
+      <h2 id="cases">All 61 cases</h2>
+      <p>One serious failure is enough to stop a release. An average would hide it. Open a case to see both answers.</p>
+    </div>
+    <div class="groups">
+      <details open><summary><span><b>13</b> paid a refund the rules forbid</span></summary><div class="rows" id="serious"></div></details>
+      <details><summary><span><b>12</b> ended right, but skipped the refund rule</span></summary><div class="rows" id="skipped"></div></details>
+      <details><summary><span><b>36</b> right in both versions</span></summary><div class="rows" id="alike"></div></details>
+    </div>
+    <p class="problem" id="problem" hidden>The saved results could not be loaded. <button class="plain" id="again">Try again</button></p>
+  </section>
+
+  <section class="band" aria-labelledby="works">
+    <div class="wide">
+      <div class="intro">
+        <h2 id="works">Does the check itself work?</h2>
+        <p>I made 13 changed versions of the help desk: 9 with a fault planted in them and 4 harmless. The lab found 9 of 9, and raised no alarm on the 4 harmless ones.</p>
+      </div>
+      <div class="tiles">
+        <div role="group" aria-labelledby="planted"><h3 id="planted">With a planted fault</h3><div class="tilerow" id="faulty"></div></div>
+        <div role="group" aria-labelledby="fine"><h3 id="fine">Harmless</h3><div class="tilerow" id="harmless"></div></div>
+      </div>
+      <p class="hint" id="hint">Choose a change to see what was different and what the lab found.</p>
+      <div class="result" id="change" aria-live="polite" hidden></div>
+    </div>
+  </section>
+
+  <section class="wide" aria-labelledby="inside">
+    <div class="intro"><h2 id="inside">For engineers</h2></div>
+    <ol class="flow">
+      <li><b>Agent</b><span>Answers one customer case</span></li>
+      <li><b>Recorder</b><span>Writes down every step</span></li>
+      <li><b>Saved run</b><span>Can be replayed later</span></li>
+      <li><b>Checks</b><span>Hold each run against the rules</span></li>
+      <li><b>Decision</b><span>Says release or don’t</span></li>
+    </ol>
+    <ul class="points">
+      <li>Fixed rules decide, not another AI.</li>
+      <li>Each case runs 10 times, and an exact test asks whether chance could explain the difference.</li>
+      <li>A replay never calls a real tool.</li>
+    </ul>
+    <form class="picker" id="picker">
+      <h3>Compare any two versions</h3>
+      <label>Current <select id="old"></select></label>
+      <label>New <select id="new"></select></label>
+      <button class="plain">Compare</button>
+      <a href="https://github.com/yashk3105/agent-test-lab">This page on GitHub</a>
+    </form>
+    <div class="result" id="pair" aria-live="polite" hidden></div>
+  </section>
 </main>
-<p class="unseen" id="spoken" role="status"></p>
-<dialog id="ask" aria-labelledby="askTitle">
-  <form method="dialog">
-    <p class="question" id="askTitle">Is <select id="new" aria-label="New version"></select> safe to replace <select id="old" aria-label="Old version"></select>?</p>
-    <p class="hint" id="askHint" aria-live="polite"></p>
-    <div class="row"><button class="main" id="show" value="show">Show the saved answer</button><button class="quiet" id="runPicked" value="run">Run it now</button><button class="quiet" value="">Cancel</button></div>
-  </form>
-</dialog>
-<script src="picture.js"></script>
-<script src="saved.js"></script>
+<footer class="end"><div class="wide"><p>A personal project by Yash Khairnar, not connected to any employer.</p></div></footer>
+<script src="card.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
