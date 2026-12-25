@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent test lab: is the new version safe to release?</title>
+<meta name="description" content="A personal project with an invented shop and a scripted model. Saved test runs show whether a new version of an AI help desk may replace the old one, and the step where the two part.">
+<meta property="og:title" content="Agent test lab: is the new version safe to release?">
+<meta property="og:description" content="A personal project with an invented shop and a scripted model. Saved test runs show whether a new version of an AI help desk may replace the old one, and the step where the two part.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div id="verdict">
+    <section class="stage" id="stage" aria-labelledby="headline">
+      <svg id="picture" aria-hidden="true"></svg>
+      <header class="bar">
+        <button class="quiet" id="pick" aria-haspopup="dialog" hidden></button>
+        <button class="quiet" id="run" hidden>Run it now</button>
+      </header>
+      <div class="say">
+        <h1 id="headline" tabindex="-1">Reading the runs.</h1>
+        <p id="sentence"></p>
+        <button class="main" id="act" hidden></button>
+      </div>
+      <div id="bands"></div>
+      <p class="note" id="note"></p>
+      <div id="tip" aria-hidden="true"></div>
+    </section>
+    <section class="about" id="about" aria-label="What this is">
+      <p>An invented shop has an AI help desk, in 14 versions. v00 is the first one. Each of the others changes its instructions or its tools. For example, v05 is told to read the shop's rule on refunds only when it is unsure.</p>
+      <p>The lab gave each version the same 61 customer cases, 10 times each. Then it decides whether a new version may replace an old one, and shows the step where the two part.</p>
+      <p>The model is scripted, so no number here is a real model's result. Everything was run before and saved.</p>
+      <p>A personal project by <a href="https://yashk3105.github.io/">Yash Khairnar</a>.</p>
+    </section>
+    <section class="why" id="why" aria-label="Why" hidden></section>
+  </div>
+  <article id="case" hidden></article>
+</main>
+<p class="unseen" id="spoken" role="status"></p>
+<dialog id="ask" aria-labelledby="askTitle">
+  <form method="dialog">
+    <p class="question" id="askTitle">Is <select id="new" aria-label="New version"></select> safe to replace <select id="old" aria-label="Old version"></select>?</p>
+    <p class="hint" id="askHint" aria-live="polite"></p>
+    <div class="row"><button class="main" id="show" value="show">Show the saved answer</button><button class="quiet" id="runPicked" value="run">Run it now</button><button class="quiet" value="">Cancel</button></div>
+  </form>
+</dialog>
+<script src="picture.js"></script>
+<script src="saved.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
